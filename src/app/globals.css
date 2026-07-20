@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base: #0b0b0b;
+  --bg-card: #1a1a1a;
+  --accent: #4ade94;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --danger: #e24b4a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-base: var(--bg-base);
+  --color-bg-card: var(--bg-card);
+  --color-accent: var(--accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-danger: var(--danger);
+  /* font utilities: font-kkuburim / font-hanna — resolved from next/font/local CSS vars on <html> */
+  --font-kkuburim: var(--font-kkuburim);
+  --font-hanna: var(--font-hanna);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
+
+html {
+  height: 100%;
+}
+
+/* body는 min-h-full(layout.tsx)로 최소 뷰포트 높이를 확보하되,
+   콘텐츠가 길어지면 자유롭게 늘어나야 하므로 height: 100% 고정하지 않음 */
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-hanna), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* VS / 라운드 숫자 — skew + italic display */
+.display-skew {
+  font-family: "Kkuburim", cursive;
+  font-style: italic;
+  transform: skewX(-4deg);
+  display: inline-block;
+}
+
+.title-tilt {
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+/* Diagonal corner accents */
+.corner-accent-tl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.corner-accent-br::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* Card wiggle animation */
+@keyframes cardWiggle {
+  0%   { transform: scale(1)    rotate(0deg);    }
+  18%  { transform: scale(1.06) rotate(-2deg);   }
+  36%  { transform: scale(1.06) rotate(2deg);    }
+  54%  { transform: scale(1.06) rotate(-1.5deg); }
+  72%  { transform: scale(1.06) rotate(1deg);    }
+  88%  { transform: scale(1.06) rotate(-0.3deg); }
+  100% { transform: scale(1.06) rotate(0deg);    }
+}
+
+.card-wiggle-active {
+  animation: cardWiggle 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
