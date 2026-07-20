@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -22,8 +22,8 @@ const inputStyle: React.CSSProperties = {
 
 const VALID_BRACKETS = [8, 16, 32, 64] as const;
 
-/* ── 페이지 ─────────────────────────────────────── */
-export default function NewEventPage() {
+/* ── 폼 ─────────────────────────────────────────── */
+function NewEventForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -333,5 +333,20 @@ export default function NewEventPage() {
 
       </div>
     </main>
+  );
+}
+
+/* ── 페이지 ─────────────────────────────────────── */
+export default function NewEventPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center">
+          <p className="font-hanna text-[#2E2622]">불러오는 중…</p>
+        </main>
+      }
+    >
+      <NewEventForm />
+    </Suspense>
   );
 }
